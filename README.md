@@ -1,8 +1,8 @@
 # 惠报雷达（HuiBao Radar）
 
-惠报雷达把来自多个渠道的优惠线报清洗、去重，整理成一个**持续更新的优惠线报库**。装上 Skill，你可以直接看今日精选和专题，也可以让 AI 助手按关键词找活动，核对谁能参加、能省多少、从哪儿领。
+惠报雷达把来自多个渠道的优惠线报清洗、去重，整理成一个**持续更新的优惠线报库**。装上 Skill，你可以让 AI 助手查今日优惠、咖啡奶茶和其他专题，核对谁能参加、能省多少，并直接拿到原始活动入口、口令和参与步骤。所有查询直接连接 Agent API，官网用于搜索与 AI 引用展示。
 
-[快速安装](#快速安装) · [下载 Skill 1.0](https://hbradar.ran9lab.com/downloads/agent-deals-assistant-1.0.zip) · [安装指南](https://hbradar.ran9lab.com/install/) · [今日精选](https://hbradar.ran9lab.com/) · [Skill 介绍](https://hbradar.ran9lab.com/skills/)
+[快速安装](#快速安装) · [下载 Skill 1.1](https://hbradar.ran9lab.com/downloads/agent-deals-assistant-1.1.zip) · [安装指南](https://hbradar.ran9lab.com/install/) · [Skill 介绍](https://hbradar.ran9lab.com/skills/)
 
 ## 试试这样问
 
@@ -21,7 +21,7 @@
 >
 > 活动截至 2027 年 3 月 31 日，两档优惠各限每人每月一次，不能叠加。每天名额有限，暂时无法确认还剩多少。
 
-示例根据 2026 年 12 月 23 日的[惠报雷达活动详情](https://hbradar.ran9lab.com/deals/1181295/)和<a href="https://www.psbc.com/cn/grfw/yhhd/202606/t20260601_427724.html" rel="noopener noreferrer">邮储银行活动规则</a>整理。
+示例根据 2026 年 12 月 23 日核对的<a href="https://www.psbc.com/cn/grfw/yhhd/202606/t20260601_427724.html" rel="noopener noreferrer">邮储银行活动规则</a>整理。
 
 ## 快速安装
 
@@ -30,27 +30,27 @@
 ```text
 请帮我安装惠报雷达 Skill。下载并解压下面的 ZIP，
 把 agent-deals-assistant 文件夹放入你的技能目录，加载后告诉我。
-https://hbradar.ran9lab.com/downloads/agent-deals-assistant-1.0.zip
+https://hbradar.ran9lab.com/downloads/agent-deals-assistant-1.1.zip
 ```
 
-也可以自己[下载 ZIP](https://hbradar.ran9lab.com/downloads/agent-deals-assistant-1.0.zip)，在助手的技能管理里导入。
+也可以自己[下载 ZIP](https://hbradar.ran9lab.com/downloads/agent-deals-assistant-1.1.zip)，在助手的技能管理里导入。
 
 装好后新建对话，试着问「今天有什么值得领的？」看到感兴趣的活动，可以追问「第 2 条我能参加吗？给我具体步骤和入口。」
 
-**运行要求**　助手能加载 Skill、联网读取网页，就可以看精选和专题。按品牌或城市搜活动、找商品、查券还需要允许运行 `curl`（Windows 用 `curl.exe`）。单文件版无需安装 Python、Node.js 或独立客户端。
+**运行要求**　助手能加载 Skill，允许运行 `curl`（Windows 用 `curl.exe`）并连接 `https://agent.hbradar.ran9lab.com`。今日优惠、专题、定向活动、商品和查券都直接查询同一服务，不需要读取官网页面。单文件版无需安装 Python、Node.js 或独立客户端。
 
 <details>
 <summary>手动安装、更新与文件校验</summary>
 
-如果助手只支持从文件夹加载，解压 ZIP 后，把整个 `agent-deals-assistant/` 文件夹放进技能目录，刷新技能列表。也可以直接复制仓库里的 `skills/agent-deals-assistant/`，或把[单文件版](https://hbradar.ran9lab.com/downloads/agent-deals-assistant-1.0/SKILL.md)保存为 `agent-deals-assistant/SKILL.md`。
+如果助手只支持从文件夹加载，解压 ZIP 后，把整个 `agent-deals-assistant/` 文件夹放进技能目录，刷新技能列表。也可以直接复制仓库里的 `skills/agent-deals-assistant/`，或把[单文件版](https://hbradar.ran9lab.com/downloads/agent-deals-assistant-1.1/SKILL.md)保存为 `agent-deals-assistant/SKILL.md`。
 
 更新时先备份旧目录，再用新目录替换并重新加载。不要同时启用两个同名 Skill。
 
-本次 1.0 版的 ZIP 只含一份 `SKILL.md`，与单文件下载、仓库内的文件内容一致。下面是这份文件的 SHA-256，在仓库根目录运行命令即可核对。
+本次 1.1 版的 ZIP 只含一份 `SKILL.md`，与单文件下载、仓库内的文件内容一致。下面是这份文件的 SHA-256，在仓库根目录运行命令即可核对。
 
 ```sh
 shasum -a 256 skills/agent-deals-assistant/SKILL.md
-# b0db7012243ceba6d124dc7856483a19ebaac435d8f212a9dc8fab4a8c5369bc
+# 1326652c8ea30607451da329055aa6fc888a053517f6c1c9ebebae6333ecad0f
 ```
 
 Windows 用户可以在 PowerShell 中运行 `Get-FileHash skills/agent-deals-assistant/SKILL.md -Algorithm SHA256`，核对时忽略字母大小写。
@@ -64,7 +64,7 @@ Windows 用户可以在 PowerShell 中运行 `Get-FileHash skills/agent-deals-as
 | 看今天值得领的优惠 | 可以随便逛逛，也可以只看会员权益、城市消费券、话费流量、支付红包、AI 免费 Token 或 API 积分。 |
 | 按关键词找活动 | 说出品牌或活动名称，也可以补充所在城市、银行名称或卡种。点名一条线报，助手会核对适用地区、门槛、期限和领取步骤，分清哪些能直接领、哪些限量或需要抽奖。 |
 | 找商品或套餐 | 可以指定淘宝、京东或美团，带上关键词和规格。找美团餐饮、外卖、门票或酒店时要给城市。看完展示价和限制，选中一条再要购买链接或口令。 |
-| 下单前查券 | 发一条淘宝或京东商品链接或口令，惠报雷达帮你检索并领取商品隐藏券。有可用的领券入口时，按页面提示确认领取即可。 |
+| 下单前查券 | 发一条淘宝或京东商品链接或口令，惠报雷达帮你检索商品隐藏券和领券入口。有可用的入口时，由你按页面提示确认领取。 |
 
 查到的展示价和券后价仅供参考。规格、运费、库存、门店和个人资格都会影响能否使用优惠以及最终实付金额。
 
@@ -74,18 +74,20 @@ Windows 用户可以在 PowerShell 中运行 `Get-FileHash skills/agent-deals-as
 
 整理时会提取优惠金额、参与门槛、领取时间和使用期限，把链接和口令放在对应的步骤里。名额、地区或资格没写清时，助手会标明待确认。
 
-官网每 15 分钟尝试更新一次精选。没在精选里看到想找的活动，可以按品牌或活动名称搜索线报库。
+Skill 从线报库查询候选，再读取准备推荐的少量活动详情，核对条件并给出原始参与办法。是否有官网详情页不影响按活动编号查询。
 
 <details>
-<summary>查看公开清单和搜索方式</summary>
+<summary>查询和领取方式</summary>
 
-| 公开清单 | 直达 Markdown |
+| 你要找什么 | 助手如何处理 |
 | --- | --- |
-| 综合 | [今日精选](https://hbradar.ran9lab.com/today.md) · [电商线报与凑单领券](https://hbradar.ran9lab.com/shopping.md) |
-| 权益 | [AI 羊毛](https://hbradar.ran9lab.com/ai-wool.md) · [银行支付](https://hbradar.ran9lab.com/topics/bank.md) · [平台红包](https://hbradar.ran9lab.com/topics/platform-redpackets.md) |
-| 日常消费 | [咖啡奶茶](https://hbradar.ran9lab.com/topics/coffee.md) · [话费流量](https://hbradar.ran9lab.com/topics/telecom.md) · [城市消费券](https://hbradar.ran9lab.com/topics/local-coupons.md) |
+| 今日优惠 | 一次获取今日精选详卡与其余候选，直接挑出值得领的条目讲清条件和领取步骤。 |
+| 咖啡奶茶、AI 或其他专题 | 按对应语义专题一次查询（茶咖由服务端合并去重），挑选多品牌选项再核对详情，分清直接领取、抽奖与付费优惠。 |
+| 电商线报 | 按电商或指定六大品类一次查询，选出 3～5 条核对详情。 |
+| 指定品牌、城市、银行卡或参与条件 | 搜索单个核心品牌或活动词，在详情里核对地区、资格、时间和限额，不把未写明的条件当作满足。 |
+| 点名某条活动或提供活动编号 | 直接读取该活动详情。能给原始链接就给链接，来源只有 App 或小程序文字路径时，就给真实路径和所属步骤中的口令。 |
 
-浏览精选或专题时，助手先读对应的一页，首次回答最多列 3 条。电商线报选 3～5 条，不足时按实际数量列出。超过页面标注的展示时间，助手会提醒你再核实时效。
+首次回答今日或专题最多列 3 条，电商线报选 3～5 条，不足时按已核数量列出。每条讲清权益、关键门槛和参与步骤；活动入口来自该条详情，不由活动编号拼接官网网址。时效或入口缺失时明确说明，不猜测。
 
 按关键词搜活动时，助手先看第一页。还有更多结果时，你可以说「看下一页」，助手会沿用原来的搜索条件继续查。
 
@@ -96,7 +98,7 @@ Windows 用户可以在 PowerShell 中运行 `Get-FileHash skills/agent-deals-as
 ## 隐私与使用范围
 
 - 查银行优惠只需说银行名称和卡种，**不要发送卡号、密码或验证码**。查询不需要电商账号或 Cookie。
-- 浏览公开清单时，助手不会把你的提问加进网址。定向查询只发送需要的关键词、活动编号、城市或单件商品信息。美团附近搜索还可能发送你明确提供的公开地标坐标，不读取设备定位。
+- 查询只发送需要的来源标签、关键词、活动编号、城市或单件商品信息，不把你的提问拼进网址。美团附近搜索还可能发送你明确提供的公开地标坐标，不读取设备定位。
 - 查券时，Skill 要求助手先从分享文案里提取你选中的链接或口令，去掉无关追踪参数，再发给惠报雷达。如果文案里有多件商品，助手会先请你选一件，不发送整段分享文案或聊天记录。
 - 助手不会自动打开活动链接、领券或下单，也不处理售后、跟踪历史价格或定时推送。网络故障、服务限流和查不到匹配活动会分开说明。
 
